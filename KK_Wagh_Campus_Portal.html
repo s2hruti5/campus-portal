@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K. K. Wagh Institute of Engineering Education & Research, Nashik | Campus Portal</title>
+    <style>
+        /* Distinct Royal Indigo & Warm Amber Theme */
+        :root {
+            --bg-page: #f5f7ff;
+            --primary: #3730a3;
+            --primary-light: #4f46e5;
+            --accent-amber: #d97706;
+            --accent-soft: #fef3c7;
+            --text-dark: #1e1b4b;
+            --text-muted: #475569;
+            --border-light: #e0e7ff;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg-page); color: var(--text-dark); line-height: 1.65; }
+
+        /* Top Navigation Bar */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            padding: 0.75rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-light);
+            box-shadow: 0 2px 10px rgba(55, 48, 163, 0.06);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .brand-wrap { display: flex; align-items: center; gap: 0.85rem; }
+        .brand-wrap img { height: 54px; width: auto; display: block; }
+        .brand-text { font-weight: 800; color: var(--primary); font-size: 1.05rem; line-height: 1.25; }
+        .brand-text span { display: block; font-size: 0.78rem; font-weight: 600; color: var(--accent-amber); }
+
+        .nav-links { display: flex; gap: 0.75rem; align-items: center; }
+        .nav-links button {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.55rem 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .nav-links button:hover, .nav-links button.active {
+            background: #e0e7ff;
+            color: var(--primary);
+        }
+
+        /* View Switching Sections */
+        .page-view { display: none; }
+        .page-view.active { display: block; }
+
+        /* Front Hero Section with K. K. Wagh Nashik Campus Image Behind */
+        .front-hero {
+            position: relative;
+            width: 100%;
+            min-height: 520px;
+            background:
+                linear-gradient(135deg, rgba(30, 27, 75, 0.48), rgba(49, 46, 129, 0.35)),
+                url('https://oldengg.kkwagh.edu.in/media/front/images/3.jpg'),
+                url('https://www.kkwagh.edu.in/engineering/images/quality-education-building.jpg');
+            background-position: center center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 3.5rem 1.5rem;
+            border-bottom: 4px solid var(--accent-amber);
+        }
+        .hero-overlay-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(8px);
+            max-width: 820px;
+            padding: 2.6rem 2.2rem;
+            border-radius: 16px;
+            box-shadow: 0 16px 36px rgba(15, 23, 42, 0.28);
+            border-top: 5px solid var(--accent-amber);
+        }
+        .badge-pill {
+            display: inline-block;
+            background: var(--accent-soft);
+            color: #92400e;
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 0.28rem 0.9rem;
+            border-radius: 999px;
+            margin-bottom: 0.75rem;
+            letter-spacing: 0.4px;
+        }
+        .hero-overlay-card h1 { font-size: 2.25rem; color: #0f172a; margin-bottom: 0.4rem; }
+        .hero-overlay-card h2 { font-size: 1.25rem; color: var(--primary); font-weight: 700; margin-bottom: 0.9rem; }
+        .hero-overlay-card p { color: var(--text-muted); font-size: 1.02rem; margin-bottom: 1.8rem; }
+
+        .cta-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: #ffffff;
+            border: none;
+            padding: 0.95rem 2.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(55, 48, 163, 0.32);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(55, 48, 163, 0.42); }
+
+        .highlights {
+            max-width: 1080px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            background: #ffffff;
+            padding: 1.75rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            border-top: 4px solid var(--primary-light);
+            box-shadow: 0 4px 12px rgba(55, 48, 163, 0.05);
+            margin-bottom: 1.5rem;
+        }
+        .card h3 { color: var(--primary); margin-bottom: 0.5rem; }
+        .card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* Campus Portal View Styles */
+        .campus-header {
+            background: linear-gradient(135deg, #eef2ff 0%, #fef3c7 100%);
+            padding: 2.25rem 1.5rem;
+            text-align: center;
+            border-bottom: 2px solid #fde68a;
+        }
+        .campus-header h1 { color: var(--primary); font-size: 1.95rem; margin-bottom: 0.35rem; }
+        .campus-header p { color: var(--text-muted); }
+
+        main { max-width: 1050px; margin: 2.25rem auto; padding: 0 1.5rem; }
+        .section-title { font-size: 1.35rem; margin-bottom: 1rem; border-left: 4px solid var(--accent-amber); padding-left: 0.75rem; color: #0f172a; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.92rem; }
+        th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid #e2e8f0; }
+        th { background: #eef2ff; color: var(--text-dark); }
+        .badge { padding: 0.2rem 0.55rem; border-radius: 4px; font-weight: 700; font-size: 0.8rem; color: #fff; }
+        .get { background: #4f46e5; }
+        .post { background: #16a34a; }
+        .put { background: #d97706; }
+        .del { background: #dc2626; }
+
+        .form-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.75rem; }
+        input { flex: 1; min-width: 170px; padding: 0.65rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; }
+        .action-btn { padding: 0.65rem 1.15rem; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; color: #fff; }
+        .btn-primary { background: var(--primary-light); }
+        .btn-green { background: #16a34a; }
+        .btn-red { background: #dc2626; }
+
+        pre {
+            background: #0f172a;
+            color: #a5b4fc;
+            padding: 1.25rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.88rem;
+            margin-top: 1rem;
+            line-height: 1.5;
+        }
+
+        footer {
+            background: #eef2ff;
+            color: #3730a3;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3.5rem;
+            border-top: 1px solid #c7d2fe;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="brand-wrap">
+            <img src="https://oldengg.kkwagh.edu.in/media/front/images/logo.svg"
+                 onerror="this.style.display='none'"
+                 alt="K. K. Wagh Logo">
+            <div class="brand-text">
+                K. K. Wagh Institute of Engineering Education & Research
+                <span>Nashik • Autonomous Institute</span>
+            </div>
+        </div>
+        <div class="nav-links">
+            <button id="navHome" class="active" onclick="showPage('home')">Home</button>
+            <button id="navCampus" onclick="showPage('campus')">Campus Portal & REST API</button>
+        </div>
+    </nav>
+
+    <!-- PAGE 1: WELCOME HOME PAGE -->
+    <div id="homeView" class="page-view active">
+        <section class="front-hero">
+            <div class="hero-overlay-card">
+                <span class="badge-pill">NAAC 'A' GRADE | AUTONOMOUS INSTITUTE</span>
+                <h1>Welcome to Our College Website</h1>
+                <h2>K. K. Wagh Institute of Engineering Education & Research, Nashik</h2>
+                <p>Hirabai Haridas Vidyanagari, Amrutdham, Panchavati, Nashik — Empowering students through quality education, lush green campus infrastructure, and smart RESTful web services.</p>
+                <button class="cta-btn" onclick="showPage('campus')">Explore Campus Services &rarr;</button>
+            </div>
+        </section>
+
+        <section class="highlights">
+            <div class="card">
+                <h3>Smart Campus Services</h3>
+                <p>Access centralized campus events, auditorium bookings, and live announcements powered by a RESTful web service.</p>
+            </div>
+            <div class="card">
+                <h3>Central Library & Digital Hub</h3>
+                <p>Explore thousands of technical volumes, IEEE digital journals, and quiet study spaces across the Nashik campus.</p>
+            </div>
+            <div class="card">
+                <h3>Student Life & Innovation</h3>
+                <p>Participate in hackathons, technical workshops, cultural fests, and campus-wide placement drives.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- PAGE 2: CAMPUS SERVICES & REST API (NO EXTERNAL FILE NEEDED) -->
+    <div id="campusView" class="page-view">
+        <div class="campus-header">
+            <h1>Campus Facilities & RESTful Web Service</h1>
+            <p>Centralized Campus Events, Auditorium Bookings & Library Services API</p>
+        </div>
+
+        <main>
+            <h2 class="section-title">1. Campus REST API Specification (Resource: /api/campus-events)</h2>
+            <div class="card">
+                <p>This campus web service manages shared college-wide resources (Auditorium Events, Central Library Sessions, and Campus Activities) using stateless HTTP methods and JSON payloads.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Method</th>
+                            <th>Endpoint</th>
+                            <th>Action / Purpose</th>
+                            <th>Status Code</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge get">GET</span></td>
+                            <td><code>/api/campus-events</code></td>
+                            <td>Retrieve all scheduled campus events & activities</td>
+                            <td><code>200 OK</code></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge get">GET</span></td>
+                            <td><code>/api/campus-events/{id}</code></td>
+                            <td>Retrieve a specific campus event by ID</td>
+                            <td><code>200 OK</code> / <code>404 Not Found</code></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge post">POST</span></td>
+                            <td><code>/api/campus-events</code></td>
+                            <td>Register a new campus event or facility booking</td>
+                            <td><code>201 Created</code> / <code>400 Bad Request</code></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge put">PUT</span></td>
+                            <td><code>/api/campus-events/{id}</code></td>
+                            <td>Update an existing campus event's venue or date</td>
+                            <td><code>200 OK</code> / <code>404 Not Found</code></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge del">DELETE</span></td>
+                            <td><code>/api/campus-events/{id}</code></td>
+                            <td>Cancel/remove a campus event</td>
+                            <td><code>200 OK</code> / <code>404 Not Found</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 class="section-title">2. Interactive Campus REST API Simulator (Live JSON Request & Response)</h2>
+            <div class="card">
+                <h3>Fetch Campus Resources (GET)</h3>
+                <div class="form-row">
+                    <button class="action-btn btn-primary" onclick="getAllEvents()">GET /api/campus-events</button>
+                    <input type="number" id="searchId" placeholder="Enter Event ID (e.g., 101)">
+                    <button class="action-btn btn-primary" onclick="getEventById()">GET by ID</button>
+                </div>
+
+                <h3 style="margin-top: 1.5rem;">Create New Campus Event (POST)</h3>
+                <div class="form-row">
+                    <input type="text" id="evTitle" placeholder="Event Title (e.g., Annual Tech Symposium)">
+                    <input type="text" id="evVenue" placeholder="Campus Venue (e.g., Main Auditorium)">
+                    <input type="date" id="evDate">
+                    <button class="action-btn btn-green" onclick="postNewEvent()">POST Event</button>
+                </div>
+
+                <h3 style="margin-top: 1.5rem;">Delete Campus Event (DELETE)</h3>
+                <div class="form-row">
+                    <input type="number" id="delId" placeholder="Event ID to delete (e.g., 101)">
+                    <button class="action-btn btn-red" onclick="deleteEventById()">DELETE Event</button>
+                </div>
+
+                <pre id="jsonOutput">// Click any button above to test the Campus REST API and inspect JSON responses...</pre>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 K. K. Wagh Institute of Engineering Education & Research, Nashik | Campus Web Portal</p>
+    </footer>
+
+    <script>
+        // Instant View Switcher (Eliminates "File Not Found" errors completely)
+        function showPage(pageName) {
+            document.getElementById('homeView').classList.remove('active');
+            document.getElementById('campusView').classList.remove('active');
+            document.getElementById('navHome').classList.remove('active');
+            document.getElementById('navCampus').classList.remove('active');
+
+            if (pageName === 'campus') {
+                document.getElementById('campusView').classList.add('active');
+                document.getElementById('navCampus').classList.add('active');
+            } else {
+                document.getElementById('homeView').classList.add('active');
+                document.getElementById('navHome').classList.add('active');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Built-in REST API Engine (Works directly in browser without needing XAMPP/Apache)
+        let campusEvents = [
+            {
+                id: 101,
+                campus: "K. K. Wagh Institute of Engineering Education & Research, Nashik",
+                title: "Annual National Technical Symposium",
+                venue: "Main Auditorium",
+                date: "2026-12-26"
+            },
+            {
+                id: 102,
+                campus: "K. K. Wagh Institute of Engineering Education & Research, Nashik",
+                title: "Central Library Digital Research Orientation",
+                venue: "Central Library Reading Hall",
+                date: "2026-12-30"
+            }
+        ];
+
+        const output = document.getElementById('jsonOutput');
+
+        function renderJSON(method, endpoint, status, payload) {
+            output.textContent = `${method} ${endpoint}
+HTTP Status: ${status}
+Content-Type: application/json
+
+` + JSON.stringify(payload, null, 2);
+        }
+
+        function getAllEvents() {
+            renderJSON('GET', '/api/campus-events', '200 OK', {
+                status: 'success',
+                count: campusEvents.length,
+                data: campusEvents
+            });
+        }
+
+        function getEventById() {
+            const id = parseInt(document.getElementById('searchId').value);
+            if (!id) return alert('Please enter a valid Event ID');
+            const found = campusEvents.find(e => e.id === id);
+            if (found) {
+                renderJSON('GET', `/api/campus-events/${id}`, '200 OK', { status: 'success', data: found });
+            } else {
+                renderJSON('GET', `/api/campus-events/${id}`, '404 Not Found', { status: 'error', message: `Campus Event ID ${id} not found` });
+            }
+        }
+
+        function postNewEvent() {
+            const title = document.getElementById('evTitle').value.trim();
+            const venue = document.getElementById('evVenue').value.trim();
+            const date = document.getElementById('evDate').value || '2027-01-05';
+
+            if (!title || !venue) {
+                renderJSON('POST', '/api/campus-events', '400 Bad Request', {
+                    status: 'error',
+                    message: "Fields 'title' and 'venue' are required"
+                });
+                return;
+            }
+
+            const nextId = campusEvents.length ? Math.max(...campusEvents.map(e => e.id)) + 1 : 101;
+            const newRecord = {
+                id: nextId,
+                campus: "K. K. Wagh Institute of Engineering Education & Research, Nashik",
+                title,
+                venue,
+                date
+            };
+            campusEvents.push(newRecord);
+            document.getElementById('evTitle').value = '';
+            document.getElementById('evVenue').value = '';
+
+            renderJSON('POST', '/api/campus-events', '201 Created', {
+                status: 'success',
+                message: 'Campus event created successfully',
+                data: newRecord
+            });
+        }
+
+        function deleteEventById() {
+            const id = parseInt(document.getElementById('delId').value);
+            if (!id) return alert('Please enter an Event ID to delete');
+            const index = campusEvents.findIndex(e => e.id === id);
+            if (index !== -1) {
+                campusEvents.splice(index, 1);
+                renderJSON('DELETE', `/api/campus-events/${id}`, '200 OK', {
+                    status: 'success',
+                    message: `Campus Event ID ${id} deleted`
+                });
+            } else {
+                renderJSON('DELETE', `/api/campus-events/${id}`, '404 Not Found', {
+                    status: 'error',
+                    message: `Campus Event ID ${id} not found`
+                });
+            }
+        }
+    </script>
+</body>
+</html>
